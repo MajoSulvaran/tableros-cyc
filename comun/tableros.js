@@ -19,6 +19,9 @@
 
   // Catálogo de apps. Lo editable (estado, ruta a Datacreto, descripción) vive en directorio.json
   const APPS = [
+    { id: 'agenda-dir', grupo: 'Agenda', nombre: 'Agenda 2027 · Dirección', area: 'Dirección', icono: 'seguridad',
+      desc: 'Calendario, cuenta regresiva, roadmap y entregables de Kike y Dany', url: 'agenda-direccion/', repo: CFG.REPO_DATOS, ruta: 'agenda', privado: 'agenda/agenda.html',
+      memoria: { clave: 'agenda_direccion_v1', ruta: 'agenda/agenda_datos.json' }, estado: 'En uso', datacreto: 'Por enviar' },
     // El Pipeline ya no es apartado propio: es la primera pestaña de cada negocio (se queda para permisos y sesión)
     { id: 'pipeline', oculto: true, nombre: 'Pipeline', area: 'Negocios', icono: 'pipeline',
       desc: 'Obras, licitaciones, mensualizado y presupuesto 2027', url: '/pipeline-construccion/', repo: 'pipeline-datos', ruta: 'data.json',
