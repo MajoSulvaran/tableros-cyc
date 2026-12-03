@@ -19,7 +19,7 @@
 
   // Catálogo de apps. Lo editable (estado, ruta a Datacreto, descripción) vive en directorio.json
   const APPS = [
-    { id: 'agenda-dir', grupo: 'Agenda', nombre: 'Agenda 2027 · Dirección', area: 'Dirección', icono: 'seguridad',
+    { id: 'agenda-dir', grupo: 'Agenda', nombre: 'Agenda 2027', area: 'Dirección', icono: 'seguridad',
       desc: 'Calendario, cuenta regresiva, roadmap y entregables de Kike y Dany', url: 'agenda-direccion/', repo: CFG.REPO_DATOS, ruta: 'agenda', privado: 'agenda/agenda.html',
       memoria: { clave: 'agenda_direccion_v1', ruta: 'agenda/agenda_datos.json' }, estado: 'En uso', datacreto: 'Por enviar' },
     // El Pipeline ya no es apartado propio: es la primera pestaña de cada negocio (se queda para permisos y sesión)
@@ -41,7 +41,7 @@
     { id: 'pep', grupo: 'Desarrollo de segmento', nombre: 'PEP/PEC', area: 'Desarrollo de segmento', icono: 'pep',
       desc: 'Plan Estratégico de Plaza 2027 · resultados del ejercicio nacional', url: 'pep/', repo: CFG.REPO_DATOS, ruta: 'pep', privado: 'pep/reporte.html',
       estado: 'En uso', datacreto: 'Por enviar' },
-    { id: 'seg-congruencia', grupo: 'Seguridad', nombre: 'Iniciativas de Congruencia', area: 'Seguridad', icono: 'seguridad',
+    { id: 'seg-congruencia', grupo: 'Seguridad', nombre: 'Iniciativa Congruencia', area: 'Seguridad', icono: 'seguridad',
       desc: 'Ejerciendo liderazgo · rutinas de seguridad por gerente, ubicación y persona', url: 'seguridad-congruencia/', repo: CFG.REPO_DATOS, ruta: 'seguridad',
       privado: 'seguridad/congruencia.html', memoria: { clave: 'congruencia_construccion_v2', ruta: 'seguridad/congruencia_v2_datos.json' }, estado: 'En uso', datacreto: 'Por enviar' },
     { id: 'seg-agenda', grupo: 'Seguridad', nombre: 'Agenda de líderes', area: 'Seguridad', icono: 'seguridad',

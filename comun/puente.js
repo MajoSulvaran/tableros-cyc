@@ -294,16 +294,26 @@
     const e = ENC[APP]; if (!e || document.getElementById('cycHdr')) return;
     const st = document.createElement('style');
     // Encabezado delgado: título y subtítulo en un renglón, para dejar el espacio al contenido
-    st.textContent = `#cycHdr{background:#1414B8;border-bottom:3px solid #f22230;color:#fff;display:flex;align-items:center;gap:10px;padding:5px 18px;font-family:Outfit,'Segoe UI',sans-serif}
-      #cycHdr .m{display:inline-flex;flex-direction:column;gap:3px}#cycHdr .m i{display:block;height:3px;border-radius:2px;background:#fff;width:22px}
-      #cycHdr .m i:nth-child(1){width:19px;background:#f22230}#cycHdr .m i:nth-child(3){width:15px;background:#a9acf2}
-      #cycHdr div{display:flex;align-items:baseline;gap:10px}#cycHdr b{font-size:16px;font-weight:600;line-height:1.2}#cycHdr small{font-size:11px;color:#d2d2f7}
-      .switcher button{padding-top:6px!important;padding-bottom:5px!important;font-size:.82rem!important}` + e.css;
+    // Encabezado con las pestañas adentro: una sola barra de navegación principal (jerarquía clara, menos renglones)
+    st.textContent = `#cycHdr{background:#1414B8;border-bottom:3px solid #f22230;color:#fff;display:flex;align-items:stretch;gap:18px;padding:0 16px;min-height:54px;font-family:Outfit,'Segoe UI',sans-serif;position:relative;z-index:5}
+      #cycHdr>.m{display:inline-flex;flex-direction:column;gap:3px;align-self:center}#cycHdr>.m i{display:block;height:3px;border-radius:2px;background:#fff;width:22px}
+      #cycHdr>.m i:nth-child(1){width:19px;background:#f22230}#cycHdr>.m i:nth-child(3){width:15px;background:#a9acf2}
+      #cycHdr>.tt{display:flex;flex-direction:column;justify-content:center;flex:none}#cycHdr>.tt b{font-size:17px;font-weight:600;line-height:1.15}#cycHdr>.tt small{font-size:10.5px;color:#c9c9f5}
+      #cycHdr .tabrow{display:flex!important;align-items:stretch!important;flex:1;min-width:0;margin:0!important;padding:0!important;background:transparent!important;border:0!important;gap:10px!important}
+      #cycHdr .switcher{display:flex!important;align-items:stretch!important;flex:1;min-width:0;gap:0!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow-x:auto;scrollbar-width:none;position:static!important}
+      #cycHdr .switcher button{background:transparent!important;color:rgba(255,255,255,.7)!important;border:0!important;border-bottom:3px solid transparent!important;border-radius:0!important;margin:0 0 -3px!important;padding:0 9px!important;font-size:12.5px!important;font-weight:500!important;white-space:nowrap}
+      #cycHdr .switcher button:hover{color:#fff!important}
+      #cycHdr .switcher button.active{color:#fff!important;font-weight:600!important;border-bottom-color:#fff!important}
+      #cycHdr #btnActualizar{align-self:center;background:#fff!important;color:#1414B8!important;border:0!important;border-radius:8px!important;padding:6px 12px!important;font-size:12.5px!important;font-weight:600!important}
+      #cycHdr #btnPrint{align-self:center;background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.4)!important;border-radius:8px!important}` + e.css;
     document.head.appendChild(st);
     const h = document.createElement('div'); h.id = 'cycHdr';
-    h.innerHTML = `<span class="m" aria-hidden="true"><i></i><i></i><i></i></span><div><b>${e.t}</b><small>${e.s}</small></div>`;
+    h.innerHTML = `<span class="m" aria-hidden="true"><i></i><i></i><i></i></span><div class="tt"><b>${e.t}</b></div>`;
     const ref = document.querySelector(e.antes);
     if (ref && ref.parentElement) ref.parentElement.insertBefore(h, ref); else document.body.insertBefore(h, document.body.firstChild);
+    // Las pestañas del tablero suben al encabezado (con sus botones de Actualizar e imprimir, si los hay)
+    const tabs = document.querySelector('.tabrow') || document.querySelector('.switcher');
+    if (tabs) h.appendChild(tabs);
   }
 
 
@@ -481,10 +491,31 @@
     if (!TIT_SEG[APP]) return;
     const st = document.createElement('style'); st.textContent = '#gPer{overflow-y:auto;overflow-x:hidden}#lPer{flex:none;position:relative;background:#fff;padding-top:6px}.ud{min-height:46px}'; document.head.appendChild(st);
     const st2 = document.createElement('style');
-    st2.textContent = '.hdr{padding-top:4px!important;padding-bottom:4px!important;border-bottom-width:3px!important;gap:10px!important}.hdr .ttl{font-size:16px!important}.hdr .sub{font-size:10.5px!important}.hdr .mark{transform:scale(.75)}'
+    st2.textContent = '.hdr .sub,.hdr .brand .sub{display:none!important}.hdr{padding-top:4px!important;padding-bottom:4px!important;border-bottom-width:3px!important;gap:10px!important}.hdr .ttl{font-size:16px!important}.hdr .sub{font-size:10.5px!important}.hdr .mark{transform:scale(.75)}'
       + '.hdr{flex-wrap:nowrap!important}.hdr .brand{flex:none}.hdr .ttl{white-space:nowrap}.hdr .acts{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;min-width:0}.hdr .acts .sel{max-width:170px}.hdr .btn{white-space:nowrap}#chips,.chips{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}.chip{white-space:nowrap}'
       + '.hdr .btn,.hdr .sel,.hdr input{padding-top:3px!important;padding-bottom:3px!important;font-size:12px!important}.tabs .tab,.barra .tab,.vtabs button{padding-top:6px!important;padding-bottom:5px!important;font-size:12.5px!important}';
     document.head.appendChild(st2);
+    // Iniciativa Congruencia: pestañas al encabezado y los botones de uso ocasional en un menú "⋯"
+    if (APP === 'seg-congruencia' && !document.getElementById('cycMas')) {
+      const hdr = document.querySelector('.hdr'), acts = hdr && hdr.querySelector('.acts'), tabs = document.querySelector('.bar nav.tabs');
+      if (hdr && tabs) { const br = hdr.querySelector('.brand'); br && br.nextSibling ? hdr.insertBefore(tabs, br.nextSibling) : hdr.appendChild(tabs); }
+      if (acts) {
+        const w = document.createElement('div'); w.id = 'cycMas'; w.style.position = 'relative';
+        w.innerHTML = '<button class="btn" type="button" style="font-size:16px;line-height:1">⋯</button><div class="cm"></div>';
+        const cm = w.querySelector('.cm'), load = acts.querySelector('#bLoad');
+        ['bCrit', 'bExp', 'bPpt', 'bSave'].forEach(id => { const b = document.getElementById(id); if (b) cm.appendChild(b); });
+        acts.insertBefore(w, load || null);
+        w.firstChild.addEventListener('click', ev => { ev.stopPropagation(); cm.classList.toggle('on'); });
+        document.addEventListener('click', () => cm.classList.remove('on'));
+      }
+      const st3 = document.createElement('style');
+      st3.textContent = '.hdr{align-items:stretch!important;min-height:52px}.hdr .brand,.hdr .acts{align-self:center}.hdr nav.tabs{display:flex;align-items:stretch;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;margin-left:8px}'
+        + '.hdr .tab{background:none!important;color:rgba(255,255,255,.7)!important;border:0!important;border-bottom:3px solid transparent!important;margin-bottom:-3px;padding:0 10px!important;font-size:12.5px!important;white-space:nowrap}'
+        + '.hdr .tab.on{color:#fff!important;border-bottom-color:#fff!important}.bar{padding-top:4px!important;padding-bottom:4px!important;min-height:0!important}.bar .chips{margin-left:0!important}'
+        + '.hdr .acts .sel{max-width:138px!important}.hdr .ttl{font-size:15px!important}#cycMas .cm{display:none;position:absolute;right:0;top:calc(100% + 6px);background:#fff;border-radius:10px;box-shadow:0 12px 32px rgba(20,23,61,.2);padding:6px;z-index:40;min-width:220px}#cycMas .cm.on{display:block}'
+        + '#cycMas .cm .btn{display:block;width:100%;text-align:left;background:none!important;border:0!important;color:#14173d!important;padding:8px 10px!important;border-radius:7px;font-size:12.5px!important}#cycMas .cm .btn:hover{background:#f3f4fb!important}';
+      document.head.appendChild(st3);
+    }
     const t = document.querySelector('.hdr .ttl'), sb = document.querySelector('.hdr .sub');
     if (t) t.textContent = TIT_SEG[APP][0]; if (sb) sb.textContent = TIT_SEG[APP][1];
   }

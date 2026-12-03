@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Iniciativas de Congruencia · NUBE</title>
+<title>Iniciativa Congruencia · NUBE</title>
 <script src="../comun/tableros.js"></script>
 <script src="../comun/puente.js" data-app="seg-congruencia"></script>
 </head>
 <body style="font-family:Outfit,'Segoe UI',sans-serif;color:#565b85;padding:48px;text-align:center">
-<p>Cargando Iniciativas de Congruencia…</p>
+<p>Cargando Iniciativa Congruencia…</p>
 <script>
 /* El reporte (con sus datos) vive en el repositorio privado: reporte-soluciones/reporte.html.
    Esta página solo lo trae con la sesión de NUBE y lo muestra. */
@@ -29,7 +29,7 @@
       si.call(this, k, v);
       if (this === window.localStorage && k === MEM.clave && PUENTE.rol === 'editar') {
         clearTimeout(t); t = setTimeout(() => PUENTE.G.actualizarJSON(TABLEROS.CFG.REPO_DATOS, MEM.ruta, act => Object.assign({}, act || {}, JSON.parse(v)),
-          `${(PUENTE.persona || '').split(' ').slice(0, 2).join(' ')}: cargó información de Iniciativas de Congruencia`).then(d => { datos = d; }).catch(e => console.warn(e)), 1500);
+          `${(PUENTE.persona || '').split(' ').slice(0, 2).join(' ')}: cargó información de Iniciativa Congruencia`).then(d => { datos = d; }).catch(e => console.warn(e)), 1500);
       }
     };
     document.open(); document.write(html); document.close();
