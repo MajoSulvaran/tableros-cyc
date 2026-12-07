@@ -7,7 +7,9 @@
 (function () {
   'use strict';
   const CFG = {
-    OWNER: 'MajoSulvaran',
+    // Dueño de los repositorios: sale de la dirección de la página (usuario.github.io),
+    // así NUBE sigue funcionando si los repositorios cambian de cuenta u organización
+    OWNER: (() => { try { const m = /^([a-z0-9-]+)\.github\.io$/i.exec(location.hostname); return m ? m[1] : 'MajoSulvaran'; } catch (e) { return 'MajoSulvaran'; } })(),
     REPO_DATOS: 'tableros-cyc-datos',          // privado: directorio, Reporte, Evaluación, archivos
     BRANCH: 'main',
     SESION: 'tableros_cyc_sesion_v1',          // { nombre, token }
