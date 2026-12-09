@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAE 2027 · NUBE</title>
+<script src="../comun/tableros.js"></script>
+<script src="../comun/puente.js" data-app="rae27"></script>
+</head>
+<body style="font-family:Outfit,'Segoe UI',sans-serif;color:#565b85;padding:48px;text-align:center;background:#05083a">
+<p id="msg" style="color:#c9cbf6">Cargando la presentación de la RAE 2027… es pesada (videos incluidos), puede tardar unos segundos.</p>
+<script>
+/* La presentación de la RAE 2027 vive en el repositorio privado: rae27/rae27.html.
+   Esta página solo la trae con la sesión de NUBE y la muestra. */
+(async function () {
+  try {
+    const html = await PUENTE.G.texto(TABLEROS.CFG.REPO_DATOS, 'rae27/rae27.html');
+    if (!html) { document.body.innerHTML = '<h2 style="color:#fff">Todavía no se sube la presentación de la RAE 2027</h2><p style="color:#c9cbf6">Súbelo desde NUBE con "Subir nueva versión".</p>'; return; }
+    document.open(); document.write(html); document.close();
+    PUENTE.despues();
+  } catch (e) { document.body.innerHTML = '<h2 style="color:#fff">No se pudo cargar la presentación de la RAE 2027</h2><p style="color:#c9cbf6">' + String(e.message).replace(/</g, '&lt;') + '</p>'; }
+})();
+</script>
+</body>
+</html>
