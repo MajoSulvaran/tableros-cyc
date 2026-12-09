@@ -222,7 +222,8 @@ function hace(iso) {
   return new Date(iso).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' });
 }
 const iniciales = n => String(n || '').split(' ').filter(w => /^[A-ZÁÉÍÓÚÑ]/.test(w)).slice(0, 2).map(w => w[0]).join('');
-const rol = id => S.persona ? ((S.persona.apps || {})[id] || (S.persona.admin ? 'ver' : null)) : null;
+// Quien administra ve todo y edita solo donde se le dio permiso (o en apartados adminEdita, como la RAE 2027)
+const rol = id => S.persona ? ((S.persona.apps || {})[id] || (S.persona.admin ? ((T.APPS.find(a => a.id === id) || {}).adminEdita ? 'editar' : 'ver') : null)) : null;
 // Los negocios se ven con el permiso del reporte o con el del pipeline (que es su primera pestaña)
 const misApps = () => T.APPS.filter(a => !a.oculto && (rol(a.id) || (a.negocio && rol('pipeline'))));
 const infoApp = id => Object.assign({}, T.APPS.find(a => a.id === id) || T.PROXIMAS.find(a => a.id === id), ((S.dir && S.dir.apps) || {})[id] || {});

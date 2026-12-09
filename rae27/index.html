@@ -15,7 +15,7 @@
 (async function () {
   try {
     const html = await PUENTE.G.texto(TABLEROS.CFG.REPO_DATOS, 'rae27/rae27.html');
-    if (!html) { document.body.innerHTML = '<h2 style="color:#fff">Todavía no se sube la presentación de la RAE 2027</h2><p style="color:#c9cbf6">Súbelo desde NUBE con "Subir nueva versión".</p>'; return; }
+    if (!html) { document.body.innerHTML = '<h2 style="color:#fff">Todavía no se sube la presentación de la RAE 2027</h2><p style="color:#c9cbf6">Quien administra NUBE la sube con <b>⇪ Nueva versión</b>, en el menú de la izquierda, debajo de RAE 2027.</p>'; return; }
     document.open(); document.write(html); document.close();
     PUENTE.despues();
   } catch (e) { document.body.innerHTML = '<h2 style="color:#fff">No se pudo cargar la presentación de la RAE 2027</h2><p style="color:#c9cbf6">' + String(e.message).replace(/</g, '&lt;') + '</p>'; }
