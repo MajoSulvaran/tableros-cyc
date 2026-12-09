@@ -455,6 +455,15 @@
         altoMarco(box);
       } catch (e) { box.dataset.listo = ''; box.innerHTML = '<p style="padding:24px;color:#8a4b07">No se pudo cargar el Chequeo semanal: ' + e.message + '</p>'; }
     });
+    // Todavía es una propuesta: la pestaña lo dice con una etiqueta discreta
+    if (x && x.btn) {
+      if (!document.getElementById('cycPropCss')) { const st = document.createElement('style'); st.id = 'cycPropCss';
+        st.textContent = '.cyc-prop{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;background:#fff4e0;color:#a15c00;font-size:9.5px;font-weight:700;letter-spacing:.02em;vertical-align:2px;white-space:nowrap}'
+          + '@media (max-width:1320px){.cyc-prop{font-size:8.5px;padding:1px 5px;margin-left:4px}}';
+        document.head.appendChild(st); }
+      x.btn.innerHTML = 'Chequeo semanal<span class="cyc-prop">Propuesta en desarrollo</span>';
+      x.btn.title = 'Propuesta en desarrollo: todavía se está definiendo con el equipo';
+    }
     return !!x;
   }
   // Sin permiso del reporte: solo el Pipeline del negocio, con su encabezado
