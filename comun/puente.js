@@ -275,12 +275,12 @@
 
   // ---------- Encabezado único (estilo Ppto 2027) y limpieza visual por tablero ----------
   const ENC = {
-    reporte: { t: 'Infraestructura', s: 'Infraestructura Pesada', antes: '.topbar',
+    reporte: { t: 'Contratista General', s: 'Infraestructura Pesada', antes: '.topbar',
       css: '.topbar .crumb,#pageTitle{display:none!important}.topbar{padding-top:0!important}.switcher button[data-view="venta"]{display:none!important}'
         + '.tabrow{flex-wrap:nowrap!important;gap:8px!important;align-items:center!important}.tabrow .switcher{flex:1 1 auto;min-width:0}'
         + '.tabrow .switcher button{padding:9px 11px 8px!important}.tabrow #btnPrint{margin:0!important;padding:3px 8px!important;flex:none}.tabrow #btnActualizar{flex:none;margin-left:4px}'
         + '#pageSub:empty{display:none!important}.topbar p{padding:3px 0 5px!important;min-height:0!important}.extra-on #pageSub{display:none!important}' },
-    soluciones: { t: 'Soluciones Integrales', s: 'Reporte de resultados', antes: '.switcher',
+    soluciones: { t: 'Contratista Especializado', s: 'Soluciones Integrales', antes: '.switcher',
       css: `header.hero{display:none!important}
         .switcher{background:#fff!important;box-shadow:0 1px 0 #e2e4f2!important;padding:0 16px!important;gap:2px!important}
         .switcher button{flex:none!important;font-size:.85rem!important;font-weight:600!important;padding:10px 14px 8px!important;border-radius:0!important;
@@ -303,6 +303,8 @@
       #cycHdr .switcher{display:flex!important;align-items:stretch!important;flex:1;min-width:0;gap:0!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow-x:auto;scrollbar-width:none;position:static!important}
       #cycHdr .switcher button{background:transparent!important;color:rgba(255,255,255,.7)!important;border:0!important;border-bottom:3px solid transparent!important;border-radius:0!important;margin:0 0 -3px!important;padding:0 9px!important;font-size:12.5px!important;font-weight:500!important;white-space:nowrap}
       #cycHdr .switcher button:hover{color:#fff!important}
+      @media (max-width:1320px){#cycHdr{gap:12px!important}#cycHdr>.tt b{font-size:15px}#cycHdr .switcher button{padding:0 6px!important;font-size:12px!important}#cycHdr #btnActualizar{padding:6px 9px!important}}
+      @media (max-width:1150px){#cycHdr{gap:8px!important;padding:0 10px!important}#cycHdr>.tt b{font-size:14px}#cycHdr .switcher button{padding:0 5px!important;font-size:11.5px!important}#cycHdr #btnActualizar{padding:5px 8px!important;font-size:11.5px!important}}
       #cycHdr .switcher button.active{color:#fff!important;font-weight:600!important;border-bottom-color:#fff!important}
       #cycHdr #btnActualizar{align-self:center;background:#fff!important;color:#1414B8!important;border:0!important;border-radius:8px!important;padding:6px 12px!important;font-size:12.5px!important;font-weight:600!important}
       #cycHdr #btnPrint{align-self:center;background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.4)!important;border-radius:8px!important}` + e.css;
