@@ -25,7 +25,7 @@
       desc: 'Calendario, cuenta regresiva, roadmap y entregables de Kike y Dany', url: 'agenda-direccion/', repo: CFG.REPO_DATOS, ruta: 'agenda', privado: 'agenda/agenda.html',
       memoria: { clave: 'agenda_direccion_v1', ruta: 'agenda/agenda_datos.json' }, estado: 'En uso', datacreto: 'Por enviar' },
     { id: 'rae27', grupo: 'Agenda', nombre: 'RAE 2027', area: 'Dirección', icono: 'rae27',
-      desc: 'Presentación de Construcción para la RAE 2027', url: 'rae27/', repo: CFG.REPO_DATOS, ruta: 'rae27', privado: 'rae27/rae27.html', adminEdita: true,
+      desc: 'Presentación de Construcción para la RAE 2027', url: 'rae27/', repo: CFG.REPO_DATOS, ruta: 'rae27', privado: 'rae27/rae27.html', adminEdita: true, enPartes: true,
       estado: 'En uso', datacreto: 'Por enviar' },
     // El Pipeline ya no es apartado propio: es la primera pestaña de cada negocio (se queda para permisos y sesión)
     { id: 'pipeline', oculto: true, nombre: 'Pipeline', area: 'Negocios', icono: 'pipeline',

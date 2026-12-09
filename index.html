@@ -213,6 +213,28 @@ const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', '
 let S = { ses: null, per: null, dir: null, G: null, persona: null, commits: {}, obras: null };
 
 function aviso(t, mal) { const a = $('#aviso'); a.textContent = t; a.className = 'ver' + (mal ? ' mal' : ''); clearTimeout(a._t); a._t = setTimeout(() => a.className = '', 3800); }
+const avisoFijo = t => { aviso(t); clearTimeout($('#aviso')._t); };   // se queda mientras dura la subida
+/* Archivos muy pesados (la RAE trae videos adentro): un solo envío de 40+ MB no pasa por la red,
+   así que se sube en partes de ~4 MB a una carpeta nueva y al final un índice (ruta.json) que apunta a ellas.
+   Hasta que el índice se escribe, todos siguen viendo la versión anterior completa. */
+async function subirEnPartes(a, f) {
+  const TAM = 4000000, texto = await f.text(), n = Math.ceil(texto.length / TAM);
+  const carpeta = `${a.ruta}/v${new Date().toISOString().slice(0, 19).replace(/[-:T]/g, '')}`, partes = [];
+  const quien = S.persona.nombre.split(' ').slice(0, 2).join(' ');
+  for (let i = 0; i < n; i++) {
+    const ruta = `${carpeta}/parte-${String(i + 1).padStart(2, '0')}.txt`;
+    avisoFijo(`Subiendo ${f.name} · parte ${i + 1} de ${n} (${Math.round(i / n * 100)}%)…`);
+    for (let intento = 1; ; intento++) {
+      try { await S.G.guardar(T.CFG.REPO_DATOS, ruta, texto.slice(i * TAM, (i + 1) * TAM), `${quien}: ${a.nombre}, parte ${i + 1} de ${n}`); break; }
+      catch (e) { if (intento >= 4) throw new Error(`falló la parte ${i + 1} de ${n}`); avisoFijo(`Reintentando la parte ${i + 1} de ${n}…`); await new Promise(r => setTimeout(r, 2000 * intento)); }
+    }
+    partes.push(ruta);
+  }
+  avisoFijo('Publicando la nueva versión…');
+  await S.G.guardar(T.CFG.REPO_DATOS, `${a.ruta}/${a.ruta}.json`, JSON.stringify({ archivo: f.name, bytes: f.size, partes, fecha: new Date().toISOString(), por: S.persona.nombre }, null, 1),
+    `${quien}: subió una nueva versión de ${a.nombre} (${f.name})`);
+  aviso('Nueva versión publicada');
+}
 function hace(iso) {
   if (!iso) return '';
   const m = Math.round((Date.now() - new Date(iso)) / 60000);
@@ -487,7 +509,13 @@ function vistaApp(id) {
     catch (e) { aviso(`No se pudo subir: súbelo a mano en tableros-cyc-datos/${x.ruta}`, true); }
   });
   const v = document.querySelector('[data-version]');
-  if (v) v.onchange = async () => {
+  if (v && a.enPartes) v.onchange = async () => {
+    const f = v.files[0]; if (!f) return;
+    try { await subirEnPartes(a, f); const fr = $('iframe.marco'); fr.src = fr.src; cargaCommits(); }
+    catch (e) { aviso(`No se pudo subir: ${e.message}. Vuelve a intentarlo; lo que ya se subió no se pierde.`, true); }
+    finally { v.value = ''; }
+  };
+  else if (v) v.onchange = async () => {
     const f = v.files[0]; if (!f) return;
     aviso(`Subiendo ${f.name} (${Math.round(f.size / 1048576)} MB)…`);
     try {
